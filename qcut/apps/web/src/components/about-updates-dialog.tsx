@@ -46,6 +46,9 @@ export function AboutUpdatesDialog({
 						</div>
 					</div>
 					<DialogDescription>{t("updates.aboutDescription")}</DialogDescription>
+					<p className="text-xs text-muted-foreground">
+						{t("updates.customizedBy")}
+					</p>
 				</DialogHeader>
 				<div className="space-y-5 pt-2">
 					<UpdateSettingsSection />
