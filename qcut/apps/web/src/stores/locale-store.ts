@@ -10,14 +10,21 @@ interface LocaleState {
 export const useLocaleStore = create<LocaleState>()(
 	persist(
 		(set) => ({
-			locale: "zh",
+			locale: "en",
 			setLocale: ({ locale }) => set({ locale }),
 		}),
 		{
 			name: "qcut-interface-language",
 			storage: createJSONStorage(() => localStorage),
 			partialize: ({ locale }) => ({ locale }),
-			version: 1,
+			version: 2,
+			migrate: (persistedState, version) => {
+				const state = persistedState as Partial<LocaleState>;
+				return {
+					...state,
+					locale: version < 2 ? "en" : (state.locale ?? "en"),
+				};
+			},
 		}
 	)
 );
